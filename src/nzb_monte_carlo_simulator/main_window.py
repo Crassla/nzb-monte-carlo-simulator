@@ -12,7 +12,7 @@ from PySide6.QtWidgets import (
     QPushButton,
     QSpinBox,
     QVBoxLayout,
-    QWidget,
+    QWidget, QDoubleSpinBox,
 )
 
 from .models import DrawType, SimulationParams
@@ -44,17 +44,23 @@ class MainWindow(QMainWindow):
 
         # Imps per board Range (min/max side by side)
         imps_row = QHBoxLayout()
-        self.imps_min_spin = QSpinBox()
-        self.imps_min_spin.setRange(0, 100)
-        self.imps_min_spin.setValue(0)
-        self.imps_max_spin = QSpinBox()
-        self.imps_max_spin.setRange(0, 100)
-        self.imps_max_spin.setValue(25)
+
+        self.imps_min_spin = QDoubleSpinBox()
+        self.imps_min_spin.setRange(-100, 100.0)
+        self.imps_min_spin.setValue(0.0)
+        self.imps_min_spin.setSingleStep(0.5)  # The amount the value changes per arrow click
+
+        self.imps_max_spin = QDoubleSpinBox()
+        self.imps_max_spin.setRange(-100, 100.0)
+        self.imps_max_spin.setValue(25.0)
+        self.imps_max_spin.setSingleStep(0.5)
+
         imps_row.addWidget(QLabel("min"))
         imps_row.addWidget(self.imps_min_spin)
         imps_row.addWidget(QLabel("max"))
         imps_row.addWidget(self.imps_max_spin)
         imps_row.addStretch()
+
         form.addRow("Imps per board Range:", imps_row)
 
         # Number of teams / rounds / boards per round - tight group
