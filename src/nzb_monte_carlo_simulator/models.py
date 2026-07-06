@@ -5,7 +5,7 @@ from enum import Enum
 class DrawType(str, Enum):
     RANDOM = "Random"
     ACC_SWISS = "Acc. Swiss"
-    MCMAHON = "McMahon"
+    MCMAHON = "McMannus"
     SEEDED = "Seeded"
     SUPER_SEED = "Super Seed"
 
