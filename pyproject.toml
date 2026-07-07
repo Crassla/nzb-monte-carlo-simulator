@@ -9,6 +9,7 @@ description = "Bridge tournament Monte Carlo simulator (frontend; backend TBD)"
 requires-python = ">=3.10"
 dependencies = [
     "PySide6>=6.7,<7",
+    "sqlalchemy>=2.0.0",
 ]
 
 [project.gui-scripts]
