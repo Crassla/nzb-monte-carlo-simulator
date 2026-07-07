@@ -31,7 +31,7 @@ def run_simulation(
 
     is_cancelled should be polled between units of work so a future Cancel
     button can stop a run early; there's no such button yet, but wiring the
-    parameter now avoids a signature change later.
+    parameter now avoids a signature change later. Hello World!
 
     Returns an opaque dict describing the result; SimulationWorker forwards it
     to the UI unchanged.
